@@ -1,7 +1,7 @@
 import random
 
 def check_area(current_player: dict, players: list, board: dict) -> bool:
-    if board["name"] == "Start" or  board["type"] == "parking":
+    if board["name"] == "Start" or  board["type"] == "parking" or board["name"] == current_player["owner"]:
         return True
     if board["type"] == "property":
         if board["owner"]:
