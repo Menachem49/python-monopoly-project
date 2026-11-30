@@ -1,12 +1,14 @@
 import random
 
 def check_area(current_player: dict, players: list, board: dict) -> bool:
-    if board["name"] == "Start" or  board["type"] == "parking" or board["name"] == current_player["owner"]:
+    if board["name"] == "Start" or  board["type"] == "parking":
         return True
     if board["type"] == "property":
+        if board["owner"] == current_player["name"]:
+            return True
         if board["owner"]:
-            current_player[amount] -= board["rent"] 
-            if current_player[amount] < 0:
+            current_player["amount"] -= board["rent"] 
+            if current_player["amount"] < 0:
                 return False
             owner = [p for p in players if p["name"] == board["owner"]][0]
             owner["amount"] += board["rent"]
@@ -15,17 +17,17 @@ def check_area(current_player: dict, players: list, board: dict) -> bool:
             return True
         while True:
             choose = input(f"Buy {board["name"]} for {board["price"]} NIS? [y/n]:").strip().lower()
-            if choose == 'N':
+            if choose == 'n':
                 return True
-            if choose == 'Y':
+            if choose == 'y':
                 current_player["amount"] -= board["price"]
-                board["owner"] == current_player["name"]
+                board["owner"] = current_player["name"]
                 return True
            
            
     if board["type"] == "tax":
-        current_player[amount] -= board["amount"]
-        return current_player[amount] >= 0
+        current_player["amount"] -= board["amount"]
+        return current_player["amount"] >= 0
     
         
     

@@ -19,6 +19,7 @@ def play_game():
             print(f"{players[0]["name"]}")
             break
         show_players(players)
+        print()
     
 
 if __name__ == "__main__":

@@ -5,4 +5,4 @@ def show_players(players: list):
     print("Balances: ",end='')
     for player in players:
         print(f"{player["name"]} {player["amount"]} NIS | ", end='')
-   
+    print()
